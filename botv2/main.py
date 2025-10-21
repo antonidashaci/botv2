@@ -46,13 +46,13 @@ async def bootstrap(config: BotConfig) -> None:
             + list(config.social.telegram_channels)
         )
         sentiment_analyzer = SocialSentimentAnalyzer(social_scraper)
-        listing_meta = ListingMeta(listing_time=0.0, symbol="BTCUSDT")
+        listing_meta = ListingMeta(listing_time=0.0, symbol="ETHUSDT")
 
         strategies = [
             ContinuousTradingStrategy(
                 client,
                 StrategyContext(
-                    symbol="BTCUSDT",
+                    symbol="ETHUSDT",
                     base_currency=config.trading.base_quote,
                     min_notional=config.trading.min_order_notional,
                 ),
@@ -61,7 +61,7 @@ async def bootstrap(config: BotConfig) -> None:
             NewListingStrategy(
                 client,
                 StrategyContext(
-                    symbol="BTCUSDT",
+                    symbol="ETHUSDT",
                     base_currency=config.trading.base_quote,
                     min_notional=config.trading.min_order_notional,
                 ),
