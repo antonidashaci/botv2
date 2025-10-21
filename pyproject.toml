@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "botv2"
+version = "0.1.0"
+description = "High-frequency trading bot skeleton for Bitget"
+authors = [{name = "BotV2"}]
+dependencies = [
+    "aiohttp>=3.9",
+    "python-json-logger>=2.0",
+]
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+    "pytest-asyncio>=0.21",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
